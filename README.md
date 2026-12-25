@@ -90,6 +90,19 @@ If you want to make your own parser, look at the reusable fragments in
 [docs/design.md](docs/design.md) and
 [docs/dialect-workflow.md](docs/dialect-workflow.md).
 
+## CodeGraph plugin
+
+`@6cdh/tree-sitter-scheme/codegraph` is a CodeGraph plugin backed by the Guix
+dialect. It registers `scheme` for `.scm`, `.ss`, and `.sld` and extracts
+definitions, modules, imports, and static list-head calls. Build its grammar
+before use or packaging:
+
+```shell
+npm run generate:guix
+cd dialects/guix
+npx tree-sitter build --wasm -o ../../tree-sitter-guix.wasm
+```
+
 ## Query
 
 The queries here are too simple and not intended to be useful in an editor.
