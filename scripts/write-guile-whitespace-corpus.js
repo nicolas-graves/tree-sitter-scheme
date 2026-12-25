@@ -2,7 +2,7 @@
 
 // Scheme Read discards whitespace and does not list the characters. The
 // verified set is space, tab, formfeed, return, and newline. Vertical tab,
-// NEL, and Unicode spaces are not intertoken whitespace. Since they look like
+// NEL, and Unicode spaces are symbol constituents. Since they look like
 // ordinary spaces in an editor, this script writes the corpus cases
 // instead of storing them in dialects/guile/test/corpus/guile.scm.
 
@@ -33,8 +33,7 @@ foo${vtab}bar
 ---
 
 (program
-  (symbol)
-  (ERROR))
+  (symbol))
 
 ===
 NEL is not whitespace
@@ -45,8 +44,7 @@ foo${nel}bar
 ---
 
 (program
-  (symbol)
-  (ERROR))
+  (symbol))
 
 ===
 Unicode space is not whitespace
@@ -57,8 +55,7 @@ foo${nbsp}bar
 ---
 
 (program
-  (symbol)
-  (ERROR))
+  (symbol))
 
 ===
 Formfeed is whitespace

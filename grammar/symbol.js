@@ -155,23 +155,14 @@ symbol.chickenKeywordName = choice(
   chickenBareSymbol(chickenInitial),
   chickenBarSymbol,
 );
-// Default Guile keeps R5RS identifiers and treats braces and vertical bar
-// as ordinary symbol characters when optional reader modes are off.
-symbol.guile = choice(
-  seq(
-    /[A-Za-z!$%&*\/:<=>?^_~{}|]/,
-    repeat(/[A-Za-z!$%&*\/:<=>?^_~{}|0-9+.@-]/)),
-  // A numeric-looking token with a brace or bar is a symbol, not a
-  // number followed by punctuation: `{n + 1}` ends with `1}`.
-  seq(
-    /[0-9]/,
-    repeat(/[A-Za-z!$%&*\/:<=>?^_~0-9+.@-]/),
-    /[{}|]/,
-    repeat(/[A-Za-z!$%&*\/:<=>?^_~{}|0-9+.@-]/)),
-  "+",
-  "-",
-  "...",
-);
+// Guile reads any run of non-delimiters that is not a number as a symbol:
+// 1+, ->bool, @@, λ, a#b. Delimiters are the reader's own set, so vertical
+// tab, NEL, and Unicode spaces are constituents. The excluded initials
+// dispatch to other reader syntax. Braces and vertical bar are ordinary
+// characters because the optional reader modes are off. A token that is also
+// a number ties with the number rule, which the owning grammar lists first.
+symbol.guile =
+  /[^ \t\f\r\n()\[\]";#'`,][^ \t\f\r\n()\[\]";]*/;
 // Guile's #{...}# form stops at the first }#. Do not wrap this in token():
 // repeat(anyCharacter) would be greedy and take the last }#, and wrap(prec)
 // inside token() does not compete with anyCharacter in the same token.

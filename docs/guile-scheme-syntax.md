@@ -216,16 +216,23 @@ take `#e`. A radix prefix follows the same prefix rules.
 
 ### Symbol
 
-Ordinary symbols use the R5RS 7.1 identifier syntax. The extended form
-is reconstructed from [Symbol Read Syntax][symbols]. That page does
+R5RS 7.1 identifiers are too narrow for documented Guile names: the
+Reference Manual uses `(@ (module) name)`, `(@@ (module) name)`, `1+`,
+and `1-`, and Guile symbols may hold any character. GNU Guile 3.0.11
+`read` was used to settle the boundary: an ordinary symbol is a run of
+non-delimiters that is not a number. The extended form is reconstructed from [Symbol Read Syntax][symbols]. That page does
 not define the body; it runs to the first `}#`.
 
 ```text
-<symbol> --> <r5rs identifier> | <extended symbol>
+<symbol> --> <ordinary symbol> | <extended symbol>
+<ordinary symbol> --> <symbol initial> <symbol subsequent>*
+                      ; excluding <number> and the lone dot
+<symbol initial> --> <any character except <delimiter>, #, ', `, and ,>
+<symbol subsequent> --> <any character except <delimiter>>
 <extended symbol> --> #{ <extended symbol body> }#
 ```
 
-An R5RS identifier may begin with `:`. With default `keywords` `#f`,
+An ordinary symbol may begin with `:`. With default `keywords` `#f`,
 `:NAME` is a symbol.
 
 ### Keyword
@@ -411,7 +418,7 @@ characters. The verified set is tab and Unicode `Zs` spaces.
 **Changed production:**
 
 ```text
-<symbol> --> <r5rs identifier> | <extended symbol> | <r7rs symbol>
+<symbol> --> <ordinary symbol> | <extended symbol> | <r7rs symbol>
 ```
 
 `|...|` is an identifier. The body uses string escapes, with `|` as the

@@ -191,6 +191,80 @@ plain lambda <= foo:bar abc123 + - ...
   (symbol))
 
 ===
+Guile symbols beyond R5RS identifiers
+===
+
+(1+ n) (-> ->bool -x +x -1+) (.x ..) λ é ≤ a#b a'b a\b \ 2d 1.2.3
+
+---
+
+(program
+  (list
+    (symbol)
+    (symbol))
+  (list
+    (symbol)
+    (symbol)
+    (symbol)
+    (symbol)
+    (symbol))
+  (list
+    (symbol)
+    (symbol))
+  (symbol)
+  (symbol)
+  (symbol)
+  (symbol)
+  (symbol)
+  (symbol)
+  (symbol)
+  (symbol)
+  (symbol))
+
+===
+Guile module references
+===
+
+(@ (ice-9 match) match) (@@ (guile) lp)
+
+---
+
+(program
+  (list
+    (symbol)
+    (list
+      (symbol)
+      (symbol))
+    (symbol))
+  (list
+    (symbol)
+    (list
+      (symbol))
+    (symbol)))
+
+===
+Guile symbols do not absorb numbers, dots, or abbreviations
+===
+
+(1 -1 .5 1/2 +i . a) ,@b ,c
+
+---
+
+(program
+  (list
+    (number)
+    (number)
+    (number)
+    (number)
+    (number)
+    (dot)
+    (symbol))
+  (unquote_splicing
+    (symbol))
+  (unquote
+    (symbol)))
+
+===
 Guile keywords
 ===
 
