@@ -18,6 +18,7 @@ PDF or text copies of them. Implementation dialects use a reconstructed
 note as specified in Dialect syntax document structure.
 
 References: [Guile 3.0.11](guile-scheme-syntax.md),
+[Guix](guix-scheme-syntax.md),
 [Chez 10.4.0](chez-scheme-syntax.md), [CHICKEN 6.0.0](chicken-scheme-syntax.md),
 [R5RS](https://schemers.org/Documents/Standards/R5RS/HTML/),
 [R6RS](http://www.r6rs.org/), and [R7RS-small](https://small.r7rs.org/).

@@ -36,6 +36,11 @@ jobs:
         run: node scripts/run-dialect.js chez test
       - name: Test Guile corpus
         run: node scripts/run-dialect.js guile test
+      - name: Test Guix dialect
+        run: node scripts/run-dialect.js guix test
+      - name: Query Guix highlights
+        working-directory: dialects/guix
+        run: npx tree-sitter query -q queries/highlights.scm test/corpus/guix.scm
       - name: Test CHICKEN dialect
         run: node scripts/run-dialect.js chicken test
       - name: Query CHICKEN highlights

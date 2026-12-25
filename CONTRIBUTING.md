@@ -34,7 +34,7 @@ npx tree-sitter test
 
 From the repository root, the same steps are `npm run generate:r5rs`,
 `npm run test:r5rs`, and `npm run parse:r5rs -- path/to/file.scm`.
-Replace `r5rs` with `r6rs`, `r7rs`, `chez`, `guile`, or `chicken`.
+Replace `r5rs` with `r6rs`, `r7rs`, `chez`, `guile`, `guix`, or `chicken`.
 
 After changing the CHICKEN external scanner, also run
 `npm run test:chicken:incremental`. That check compares incremental

@@ -1,0 +1,26 @@
+{
+  "grammars": [
+    {
+      "name": "guix",
+      "camelcase": "Guix",
+      "scope": "source.scheme.guix",
+      "path": ".",
+      "file-types": [
+        "scm"
+      ]
+    }
+  ],
+  "metadata": {
+    "version": "0.25.0",
+    "license": "MIT",
+    "description": "Tree-sitter parser for GNU Guix Scheme",
+    "authors": [
+      {
+        "name": "6cdh"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/6cdh/tree-sitter-scheme"
+    }
+  }
+}

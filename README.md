@@ -40,17 +40,18 @@ More syntax is welcome if it is widely used. Please open an issue.
 If you want dialect specific syntax very much, prefer a dialect parser.
 
 Separate parsers live under `dialects/`. Each is its own Tree-sitter
-language named `scheme`, not a drop-in for the default parser:
+language named `scheme` (`guix` for Guix), not a drop-in for the default parser:
 
 - `dialects/r5rs/` — R5RS
 - `dialects/r6rs/` — R6RS
 - `dialects/r7rs/` — R7RS-small
 - `dialects/chez/` — Chez Scheme 10.4
 - `dialects/guile/` — GNU Guile 3.0.11
+- `dialects/guix/` — GNU Guix: the Guile dialect plus G-expressions
 - `dialects/chicken/` — CHICKEN Scheme 6.0.0
 
-See each dialect `grammar.js` for coverage. Chez, Guile, and CHICKEN also
-have notes in `docs/`. Generate a dialect from its own directory; see
+See each dialect `grammar.js` for coverage. Chez, Guile, Guix, and CHICKEN
+also have notes in `docs/`. Generate a dialect from its own directory; see
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Implementation
@@ -80,7 +81,7 @@ npx tree-sitter generate
 npx tree-sitter build
 ```
 
-Replace `r5rs` with `r6rs`, `r7rs`, `chez`, `guile`, or `chicken`.
+Replace `r5rs` with `r6rs`, `r7rs`, `chez`, `guile`, `guix`, or `chicken`.
 Generate from the dialect directory; generating from the repository
 root overwrites default `src/`. See [CONTRIBUTING.md](CONTRIBUTING.md).
 

@@ -39,6 +39,32 @@ const abbrev = {
       "#,@",
       repeat(intertoken),
       datum),
+  // Guix G-expressions, registered by (guix gexp).
+  gexp: (intertoken, datum) =>
+    seq(
+      "#~",
+      repeat(intertoken),
+      datum),
+  ungexp: (intertoken, datum) =>
+    seq(
+      "#$",
+      repeat(intertoken),
+      datum),
+  ungexpSplicing: (intertoken, datum) =>
+    seq(
+      "#$@",
+      repeat(intertoken),
+      datum),
+  ungexpNative: (intertoken, datum) =>
+    seq(
+      "#+",
+      repeat(intertoken),
+      datum),
+  ungexpNativeSplicing: (intertoken, datum) =>
+    seq(
+      "#+@",
+      repeat(intertoken),
+      datum),
 };
 
 module.exports = { abbrev };
