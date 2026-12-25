@@ -40,7 +40,7 @@ More syntax is welcome if it is widely used. Please open an issue.
 If you want dialect specific syntax very much, prefer a dialect parser.
 
 Separate parsers live under `dialects/`. Each is its own Tree-sitter
-language named `scheme` (`guix` for Guix), not a drop-in for the default parser:
+language named `scheme` (`guile` for Guile, `guix` for Guix), not a drop-in for the default parser:
 
 - `dialects/r5rs/` — R5RS
 - `dialects/r6rs/` — R6RS

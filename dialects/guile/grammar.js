@@ -9,9 +9,12 @@ const {
 // The grammar selects default read options. It recognizes directives but does
 // not apply their later state changes or run read-hash-extend callbacks.
 // `#(` is the vector production, not a rank-1 array.
+//
+// The language is named `guile`, not `scheme`, so it can be installed and
+// loaded next to another Scheme parser.
 
 module.exports = grammar({
-  name: "scheme",
+  name: "guile",
 
   extras: _ => [],
 
