@@ -44,7 +44,8 @@ mutually exclusive. See [Optional reader syntax](#optional-reader-syntax).
 
 [Scheme Read][scheme-read] documents these per-port directives:
 `#!fold-case`, `#!no-fold-case`, `#!curly-infix`, and
-`#!curly-infix-and-bracket-lists`. They are atmosphere, not datums.
+`#!curly-infix-and-bracket-lists`. GNU Guile NEWS documents `#!r6rs`, which
+sets the reader options to R6RS. They are atmosphere, not datums.
 
 ### Sources
 
@@ -119,7 +120,8 @@ return, and newline.
 <block comment>    --> #| <nested block-comment body> |#
 <datum comment>    --> #; <intertoken space> <datum>
 <script comment>   --> #! <script comment body> !#
-<directive>        --> #!fold-case
+<directive>        --> #!r6rs
+                    |  #!fold-case
                     |  #!no-fold-case
                     |  #!curly-infix
                     |  #!curly-infix-and-bracket-lists

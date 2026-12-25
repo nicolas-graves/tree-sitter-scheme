@@ -53,6 +53,7 @@ const directive = {
   r7rs: seq("#!", token(choice("fold-case", "no-fold-case"))),
 };
 directive.guile = seq("#!", token(choice(
+  "r6rs",
   "fold-case",
   "no-fold-case",
   "curly-infix",

@@ -40,11 +40,12 @@ Guile comments
 Guile directives
 ===
 
-#!fold-case #!no-fold-case #!curly-infix
+#!r6rs #!fold-case #!no-fold-case #!curly-infix
 
 ---
 
 (program
+  (directive)
   (directive)
   (directive)
   (directive))
@@ -657,7 +658,7 @@ Unknown hash objects remain errors
 Unpublished hash-bang names are not directives
 ===
 
-#!r6rs
+#!eof
 
 ---
 
