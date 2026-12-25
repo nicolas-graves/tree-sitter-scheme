@@ -7,6 +7,8 @@ on:
 jobs:
   wasm:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - name: Set up Node.js
@@ -18,7 +20,25 @@ jobs:
           npm ci --ignore-scripts
           npm rebuild tree-sitter-cli
       - name: wasm build
-        run: npx tree-sitter build -w -o tree-sitter-scheme.wasm
+        run: |
+          npx tree-sitter build -w -o tree-sitter-scheme.wasm
+          for dialect in guile guix; do
+            node scripts/run-dialect.js "$dialect" generate
+            (cd "dialects/$dialect" &&
+              npx tree-sitter build -w -o "../../tree-sitter-$dialect.wasm")
+          done
+      # Consumers that cannot build wasm themselves, such as Guix packages,
+      # fetch these by commit.
+      - name: Publish per-commit wasm release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "wasm-${{ github.sha }}" tree-sitter-*.wasm \
+            --repo "${{ github.repository }}" \
+            --target "${{ github.sha }}" \
+            --title "wasm build ${{ github.sha }}" \
+            --notes "Automated per-commit wasm build (scheme, guile, guix)."
   rust:
     runs-on: ubuntu-latest
     steps:
